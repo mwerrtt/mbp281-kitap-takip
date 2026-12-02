@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kitap Takip Uygulaması</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+<main>
+    <h1>Kitap Takip Uygulaması</h1>
+    <p class="aciklama">Okuduğun ve okumak istediğin kitapları takip et.</p>
+    <form id="kitapFormu">
+        <label>Kitap adı<input name="ad" required></label>
+        <label>Yazar<input name="yazar" required></label>
+        <button type="submit">Kitap ekle</button>
+    </form>
+    <p id="mesaj" role="status" aria-live="polite"></p>
+    <h2>Kitaplarım</h2>
+    <ul id="liste"></ul>
+</main>
+</body>
+</html>
