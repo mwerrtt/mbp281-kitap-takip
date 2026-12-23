@@ -1,30 +1,25 @@
-<div align="center">
+<p align="center"><img src="assets/banner.svg" width="100%" alt="Kitap Takip: A reading list on a PHP and JSON API / PHP ve JSON ile küçük bir okuma listesi"></p>
 
-<img src="assets/banner.svg" alt="Book Tracker — PHP, JavaScript and JSON" width="100%">
+<p align="center">
+  <img src="https://img.shields.io/badge/PHP_8.1%2B-0a0f24?style=flat-square&logo=php&logoColor=white" alt="PHP 8.1+">
+  <img src="https://img.shields.io/badge/JavaScript-0a0f24?style=flat-square&logo=javascript&logoColor=white" alt="JavaScript">
+  <img src="https://img.shields.io/badge/HTML_%2F_CSS-0a0f24?style=flat-square&logo=html5&logoColor=white" alt="HTML %2F CSS">
+  <img src="https://img.shields.io/badge/JSON-0a0f24?style=flat-square&logo=json&logoColor=white" alt="JSON">
+</p>
 
-<br>
+<p align="center">
+  <a href="#features">Features</a> · <a href="#api">API</a> · <a href="#getting-started">Getting started</a> · <a href="#architecture">Architecture</a> · <a href="#türkçe">Türkçe</a>
+</p>
 
-![PHP](https://img.shields.io/badge/PHP-8.1%2B-777BB4?style=flat-square&logo=php&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
-![JSON](https://img.shields.io/badge/Storage-JSON-243140?style=flat-square&logo=json&logoColor=white)
-
-**A lightweight personal reading list with a PHP JSON API.**
-
-[Overview](#overview) · [API](#api) · [Getting started](#getting-started) · [Türkçe](#türkçe)
-
-</div>
-
-## Overview
-
-Book Tracker is a small web application developed for **MBP 281 — Internet Programming II, Week 11 (JSON CRUD)**. It demonstrates how a browser interface communicates with a PHP API using HTTP methods and persists data in a JSON file instead of a database server.
+Kitap Takip (Book Tracker) is a small web application developed for **MBP 281, Internet Programming II, Week 11 (JSON CRUD)**. It demonstrates how a browser interface communicates with a PHP API using HTTP methods and persists data in a JSON file instead of a database server.
 
 The application interface is in Turkish. Users can add a title and author, view their reading list, switch between *Okunacak* (To read) and *Okundu* (Read), and delete books after confirmation.
 
+<p align="center"><img src="assets/ekran.webp" width="86%" alt="Kitap Takip listesi: beş örnek kitap, okundu ve okunacak durumları, ekleme formu"></p>
+
 ## Features
 
-<img src="assets/features.svg" alt="Create with POST, Read with GET, Update status with PATCH, Delete with DELETE" width="100%">
+
 
 - Asynchronous requests with JavaScript Fetch API; the list refreshes without a full page reload.
 - Server-side validation of non-empty text fields, JSON objects, and allowed reading states.
@@ -34,18 +29,20 @@ The application interface is in Turkish. Users can add a title and author, view 
 - Responsive layout, accessible status messages and text-safe DOM rendering with `textContent`.
 - No database server, framework or package manager required.
 
-## Architecture
+## Getting started
 
-```mermaid
-flowchart LR
-    A[HTML / CSS interface] --> B[JavaScript Fetch API]
-    B --> C[PHP API]
-    C --> D[Validation and HTTP responses]
-    D --> E[JSON storage helper]
-    E <--> F[(kitaplar.json)]
-    C --> B
-    B --> A
+**Requirements:** PHP 8.1 or newer, Git, and a web browser.
+
+```bash
+git clone https://github.com/mwerrtt/mbp281-kitap-takip.git
+cd mbp281-kitap-takip
+php -S localhost:8000
 ```
+
+Open **[http://localhost:8000](http://localhost:8000)** in your browser. The PHP process must be able to read and write `data/kitaplar.json`. MAMP or XAMPP can also be used.
+
+> [!NOTE]
+> GitHub Pages does not execute PHP. This application needs a PHP server. It is a local educational example, not a production-ready multi-user service.
 
 ## API
 
@@ -83,22 +80,21 @@ The sample identifier above comes from the included seed data. Newly created rec
 
 Error responses include `400` for malformed JSON, `404` for missing records, `405` for unsupported methods, `422` for invalid fields, and `500` for unexpected server errors.
 
-## Getting started
+## Architecture
 
-**Requirements:** PHP 8.1 or newer, Git, and a web browser.
-
-```bash
-git clone https://github.com/mwerrtt/mbp281-kitap-takip.git
-cd mbp281-kitap-takip
-php -S localhost:8000
+```mermaid
+flowchart LR
+    A[HTML / CSS interface] --> B[JavaScript Fetch API]
+    B --> C[PHP API]
+    C --> D[Validation and HTTP responses]
+    D --> E[JSON storage helper]
+    E <--> F[(kitaplar.json)]
+    C --> B
+    B --> A
 ```
 
-Open **[http://localhost:8000](http://localhost:8000)** in your browser. The PHP process must be able to read and write `data/kitaplar.json`. MAMP or XAMPP can also be used.
-
-> [!NOTE]
-> GitHub Pages does not execute PHP. This application needs a PHP server. It is a local educational example, not a production-ready multi-user service.
-
-## Project structure
+<details>
+<summary><b>Project structure</b></summary>
 
 ```text
 mbp281-kitap-takip/
@@ -109,31 +105,21 @@ mbp281-kitap-takip/
 │   └── kitaplar.json    # Sample records and storage
 ├── assets/
 │   ├── banner.svg       # README banner
-│   └── features.svg     # CRUD visual guide
+│   └── ekran.webp       # Screenshot
 ├── index.html          # Interface
 ├── style.css           # Styling and responsive layout
 ├── app.js              # Fetch requests and DOM updates
 └── README.md
 ```
 
+</details>
+
 ## Scope and limitations
 
-The project focuses on HTTP methods, JSON and client–server communication. Authentication, per-user storage, title/author editing and automated tests are not included in the inspected repository. Exclusive write locking alone does not make the complete read-modify-write cycle safe for concurrent users. Avoid storing private information or exposing the project directly to the public internet without additional security and storage controls.
-
----
+The project focuses on HTTP methods, JSON and client–server communication. Authentication, per-user storage, title/author editing and automated tests are not included. Exclusive write locking alone does not make the complete read-modify-write cycle safe for concurrent users. Avoid storing private information or exposing the project directly to the public internet without additional security and storage controls.
 
 ## Türkçe
 
 **Kitap Takip Uygulaması**, MBP 281 İnternet Programcılığı II dersinin 11. hafta JSON ile CRUD uygulamasıdır. PHP ve JavaScript kullanılarak kitap ekleme, listeleme, okuma durumunu değiştirme ve silme işlemleri gerçekleştirilir. Veriler `data/kitaplar.json` dosyasında tutulur.
 
 PHP 8.1 veya üzeri kurulu bilgisayarda proje klasörüne girip `php -S localhost:8000` komutunu çalıştır. Tarayıcıdan `http://localhost:8000` adresini aç. JSON dosyasının PHP tarafından yazılabilir olması gerekir. Bu çalışma yerel ders uygulamasıdır; GitHub Pages üzerinde PHP çalışmaz.
-
----
-
-<div align="center">
-
-Developed by [mwerrtt](https://github.com/mwerrtt) · MBP 281
-
-**Small project. Solid fundamentals.**
-
-</div>
